@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+<head>
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="VTuber事務所の所属募集を、活動環境で比較。公式公開情報を整理して一覧化。応募は各社公式ページから。" />
+<link rel="stylesheet" href="assets/style.css" />
+
+<title>このサイトについて | StageLink</title>
+</head>
+<body>
+
+<header class="header">
+  <div class="headerInner">
+    <a class="brand" href="index.html" aria-label="StageLink トップへ">
+      <div class="brandMark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.8l2.4 5 5.5.8-4 3.9.9 5.5L12 15.8 7.2 18l.9-5.5-4-3.9 5.5-.8L12 2.8z" fill="rgba(255,255,255,.96)"/>
+          <path d="M14.8 14.2c.6.5 1.4.5 2 0l1.9-1.9c.6-.6.6-1.4 0-2l-.3-.3" stroke="rgba(255,255,255,.96)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M9.2 9.8c-.6-.5-1.4-.5-2 0L5.3 11.7c-.6.6-.6 1.4 0 2l.3.3" stroke="rgba(255,255,255,.96)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brandText"><span>StageLink</span></div>
+    </a>
+    <nav class="nav" aria-label="グローバルナビゲーション">
+      <a data-nav href="listings.html">募集一覧</a>
+      <a data-nav href="about.html">このサイトについて</a>
+      <a data-nav href="about.html#request">掲載依頼</a>
+    </nav>
+  </div>
+</header>
+
+
+<main class="wrap">
+  <div class="layout">
+    <aside class="sideCol">
+      <section class="sideCard">
+        <div class="sideTitle">連絡（掲載依頼）</div>
+        <div class="sideSub">Gmailで受け付けます。</div>
+        <div class="sideHint">
+          返信までにお時間をいただく場合があります。<br/>
+          公式情報のURLが分かると確認が早いです。
+        </div>
+      </section>
+    </aside>
+
+    <section class="mainCol">
+      <section class="card">
+        <h1>掲載依頼の連絡先</h1>
+        <p class="muted">
+          掲載依頼・情報修正のご連絡は、下記のGmail宛にお願いします。<br/>
+          当サイトは応募・契約の仲介は行いません。確認できる公式情報のみを整理します。
+        </p>
+
+        <div class="contactBox">
+          <div class="contactLabel">宛先（Gmail）</div>
+          <div class="contactEmail" id="contactEmail">youraddress@gmail.com</div>
+          <div class="contactActions">
+            <a class="btnPrimary" href="mailto:youraddress@gmail.com?subject=StageLink%20掲載依頼&body=【事務所名】%0D%0A【公式募集URL】%0D%0A【修正/掲載内容】%0D%0A【補足】" >Gmailで送る</a>
+            <button class="btnSecondary" type="button" id="copyEmailBtn">メールアドレスをコピー</button>
+          </div>
+          <div class="contactNote muted">
+            テンプレ（あると助かる情報）<br/>
+            ・事務所名 / 募集ページURL / 最終更新日（分かれば） / 支援項目の根拠URL
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>注意事項</h2>
+        <p class="muted">
+          ・当サイトは公式に公開されている情報のみを扱います。<br/>
+          ・記載が確認できない項目は「不明」とします。推測で補いません。<br/>
+          ・最新性・完全性を保証するものではありません。最終確認は各社公式情報でお願いします。
+        </p>
+      </section>
+    </section>
+  </div>
+</main>
+
+<script>
+  (function(){
+    const btn = document.getElementById('copyEmailBtn');
+    const emailEl = document.getElementById('contactEmail');
+    if(!btn || !emailEl) return;
+    btn.addEventListener('click', async () => {
+      const email = emailEl.textContent.trim();
+      try{
+        await navigator.clipboard.writeText(email);
+        btn.textContent = 'コピーしました';
+        setTimeout(()=> btn.textContent='メールアドレスをコピー', 1200);
+      }catch(e){
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = 'コピーしました';
+        setTimeout(()=> btn.textContent='メールアドレスをコピー', 1200);
+      }
+    });
+  })();
+</script>
+
+<script type="module" src="assets/app.js"></script>
+
+<div class="toast" data-toast aria-live="polite"></div>
+</body>
+</html>
